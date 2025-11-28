@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+
+* {
+  box-sizing: border-box;
+  /* border: 1px solid black; */
+}
+
+@media (width > 45rem) {
+  .short-text {
+    line-height: 5.2rem;
+  }
+
+  .image-2 {
+    grid-column-start: 2;
+    grid-row-start: 2;
+    /* grid-column-end: 2; */
+
+
+  }
+
+  .description-2 {
+    grid-column-start: 1;
+  }
+
+
+
+
+
+  .aImage {
+    animation-name: swoosh;
+    animation-timing-function: ease-out;
+    /* animation-duration: 1500ms; */
+    animation-range: 0% 50%;
+    animation-timeline: scroll();
+    /* animation-iteration-count: infin */
+  }
+
+  .dim {
+    animation-name: dim;
+    animation-timing-function: ease-out;
+    animation-range: 0% 100%;
+    animation-timeline: scroll();
+  }
+
+  .aImage {
+    animation-name: swoosh;
+    animation-timing-function: ease-out;
+    /* animation-duration: 1500ms; */
+    animation-range: 0% 50%;
+    animation-timeline: scroll();
+    /* animation-iteration-count: infin */
+  }
+
+
+}
+
+@media (width < 45rem) {
+  .short-text {
+
+    line-height: 2.33rem;
+  }
+}
+
+#equipments {
+  font-family: 'Apple Chancery',
+    "Lucida Handwriting",cursive, Arial,
+    Helvetica, sans-serif;
+}
+
+.image-2 {
+  animation-name: swoosh;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+}
+
+.image-description {
+  line-height: 1.7em;
+}
+
+.imagesContainer {
+  /* background: radial-gradient(red,blue); */
+  background: radial-gradient(142.8% 33.94% at 50% 50%, #ffffff 0%, #757575 100%);
+  #rectangle {
+  position: absolute;
+  width: 2240px;
+  height: 976px;
+}
+
+
+}
+
+.dim {
+  animation-name: dim;
+  animation-timing-function: ease-out;
+  animation-range: 0% 90%;
+  animation-fill-mode: both;
+  animation-timeline: scroll();
+}
+
+@keyframes dim {
+  to {
+    filter: brightness(0%);
+  }
+}
+
+@keyframes swoosh {
+  from {
+    left: -100vw;
+  }
+
+  to {
+    left: 0px;
+  }
+}
