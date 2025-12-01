@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+:root {
+  --primary-color: #006E59;
+}
+
 * {
   box-sizing: border-box;
   /* border: 1px solid black; */
@@ -79,14 +83,12 @@
 
 .imagesContainer {
   /* background: radial-gradient(red,blue); */
-  background: radial-gradient(142.8% 33.94% at 50% 50%, #ffffff 0%, #757575 100%);
-  #rectangle {
-  position: absolute;
-  width: 2240px;
-  height: 976px;
+  background: radial-gradient(142.8% 33.94% at 50% 50%, #ffffff 0%, var(--primary-color) 100%);  
 }
-
-
+#rectangle {
+position: absolute;
+width: 2240px;
+height: 976px;
 }
 
 .dim {

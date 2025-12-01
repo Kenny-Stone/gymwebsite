@@ -11,20 +11,24 @@ const Banner = () => {
   return (
     <header className="md:h-150 w-dvw`">
       <img src={headerBackgroundImage} className="dim absolute -z-100 h-100 md:h-170 top-0 w-dvw" alt="" />
-      <div className="organization-name cursor-pointer font-bold pl-5 text-3xl landscape:text-8xl text-[#006E59] mt-10 mb-10">
+      <div className="organization-name cursor-pointer font-bold pl-5 text-3xl landscape:text-8xl text] mt-10 mb-10">
         West Side GYM
       </div>
-      <div className="short-text w-50 text-3xl md:w-120 md:text-7xl pl-6 md:pl-5 landscape:mt-10 font-extralight text-[#ffffffac] font-[Arial,Helvetica,sans-serif]">
-        We help you gain your <span className="mt-10 md:text-8xl hover:text-[#006E59] duration-500 ease-out font-[Monaco,Arial,Helvetica,sans-serif,'Times New Roman'] font-extrabold">confidence.</span>
+      <div className="short-text w-50 text-3xl md:w-120 md:text-7xl pl-6 md:pl-5 landscape:mt-10
+       font-extralight text-[#ffffffac] font-[Arial,Helvetica,sans-serif]">
+        We help you gain your <span className="mt-10 md:text-8xl hover:text-[#006E59] duration-500
+         ease-out font-[Monaco,Arial,Helvetica,sans-serif,'Times New Roman'] font-extrabold">confidence.</span>
       </div>
-      <button className="bg-[#006E59] cursor-pointer hover:bg-[#006e5acd] duration-500 rounded-2xl ml-8 md:w-45 mt-10 p-3 md:p-5 text-center md:text-xl text-black">Sign Up Now</button>
+      <button className="bg-[#006E59] cursor-pointer hover:bg-[#006e5acd] duration-500
+       rounded-2xl ml-8 md:w-45 mt-10 p-3 md:p-5 text-center md:text-xl text-black font-semibold">Sign Up Now</button>
     </header>
   )
 }
 
 const AvailableEquipments = () => {
   return (
-    <div className="mt-20 md:mt-18 pt-10 md:pt-10 bg-gray-300 text-black text-center text-2xl md:text-5xl" id="equipments">OVER <span className="font-extrabold text-[#006E59]">100+</span> equipments available to use.
+    <div className="mt-20 md:mt-18 pt-10 md:pt-10 bg-gray-300
+     text-black text-center text-2xl md:text-5xl" id="equipments">OVER <span className="font-extrabold text-[#006E59]" data-Target="100">100</span>+ equipments available to use.
       <hr className="block text-green-500 w-1/2 h-10 translate-x-1/2" />
     </div>
   )
