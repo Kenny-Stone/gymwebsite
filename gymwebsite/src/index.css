@@ -2,6 +2,8 @@
 
 :root {
   --primary-color: #006E59;
+  --dark-background: rgba(176, 172, 172, 0.903);
+  --dark-text : whitesmoke;
 }
 
 * {
@@ -16,8 +18,8 @@
 
   .image-2 {
     grid-column-start: 2;
-    grid-row-start: 2;
-    /* grid-column-end: 2; */
+    grid-row-start: 1;
+
 
 
   }
@@ -27,6 +29,11 @@
   }
 
 
+  
+  .description-button {
+    background-color: var(--primary-color);
+    border-radius: 15px;
+  }
 
 
 
@@ -46,21 +53,11 @@
     animation-timeline: scroll();
   }
 
-  .aImage {
-    animation-name: swoosh;
-    animation-timing-function: ease-out;
-    /* animation-duration: 1500ms; */
-    animation-range: 0% 50%;
-    animation-timeline: scroll();
-    /* animation-iteration-count: infin */
-  }
-
 
 }
 
 @media (width < 45rem) {
   .short-text {
-
     line-height: 2.33rem;
   }
 }
@@ -83,7 +80,7 @@
 
 .imagesContainer {
   /* background: radial-gradient(red,blue); */
-  background: radial-gradient(142.8% 33.94% at 50% 50%, #ffffff 0%, var(--primary-color) 100%);  
+  /* background: radial-gradient(142.8% 33.94% at 50% 50%, #ffffff 0%, var(--primary-color) 100%);   */
 }
 #rectangle {
 position: absolute;
@@ -114,3 +111,4 @@ height: 976px;
     left: 0px;
   }
 }
+
