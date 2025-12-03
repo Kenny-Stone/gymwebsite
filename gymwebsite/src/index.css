@@ -11,6 +11,11 @@
   /* border: 1px solid black; */
 }
 
+.cardDescription {
+  background-color:  linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0) 0%, #414040 76.4%);
+
+}
+
 @media (width > 45rem) {
   .short-text {
     line-height: 5.2rem;

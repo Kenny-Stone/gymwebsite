@@ -4,12 +4,7 @@ import womanExercising from "./assets/woman-exercising.jpg";
 import { useEffect } from "react";
 
 
-const descriptionStyle = "image-description  shadow-xl rounded-2xl p-4 md:pt-25 landscape:text-2xl font-semibold";
-const imageStyle = "rounded-2xl shadow-xl cursor-pointer hover:brightness-50 duration-500 ease-in"
-const imageContainerStyle = "image rounded-2xl md:m-10 p-5 transition-all"
-const descriptionButtonStyle = `
-border-1 border-[#006E59] font-Arial text-lg text-black mt-6
-rounded-2xl p-3 duration-500 ease-out cursor-pointer hover:scale-120 hover:bg-[#006E59] hover:text-white`
+
 const Banner = () => {
   const headerBanner = `bg-[url("./assets/headerImage.jpg")]`
   return (
@@ -32,7 +27,7 @@ const Banner = () => {
 const AvailableEquipments = () => {
   return (
     <div className="mt-20 md:mt-18 pt-10 md:pt-10 bg-gray-50
-     text-black text-center text-2xl md:text-5xl" id="equipments">OVER <span className="font-extrabold text-[#006E59] increment" data-target="100">0</span>+ equipments available to use.
+     text-black text-center text-2xl md:text-5xl" id="equipments">OVER <span className="font-extrabold text-[#006E59] increment" data-limit="100">0</span>+ equipments available to use.
       <hr className="block text-green-500 w-1/2 h-10 translate-x-1/2" />
     </div>
   )
@@ -43,6 +38,13 @@ const AvailableEquipments = () => {
  * the description contains a brief explanation of the image or it may be something else entirely.
  */
 const Description = () => {
+  const descriptionStyle = "image-description  shadow-xl rounded-2xl p-4 md:pt-25 landscape:text-2xl font-semibold";
+  const descriptionTextStyle = "m-3 min-h-[75%] overflow-hidden";
+  const imageStyle = "rounded-2xl shadow-xl cursor-pointer hover:brightness-50 duration-500 ease-in"
+  const imageContainerStyle = "image rounded-2xl md:m-10 p-5 transition-all"
+  const descriptionButtonStyle = `
+  border-1 border-[#006E59] font-Arial text-lg text-black mt-6
+  rounded-2xl p-3 duration-500 ease-out cursor-pointer hover:scale-120 hover:bg-[#006E59] hover:text-white`
   return (
     <section className="imagesContainer mt-5 md:mt-20 bgd-gray-300">
       <div className="description flex flex-col">
@@ -54,7 +56,7 @@ const Description = () => {
             </div>
             {/* contains the description of the image */}
             <div className={descriptionStyle}>
-              <div className="m-3">
+              <div className={descriptionTextStyle}>
                 Lorem ipsum dolor sit, amet consectetur adipisicing elit. Deserunt, unde ut laborum eligendi at assumenda
                 vitae aliquam ullam earum pariatur numquam odit libero animi laudantium, similique officia. Harum, nostrum mollitia!
                 Sunt magni enim aspernatur ex minus quia autem id, officia, aut quisquam distinctio unde, pariatur hic?
@@ -76,7 +78,7 @@ const Description = () => {
               <img src={womanExercising} alt="An image of a woman exercising" className={imageStyle} />
             </div>
             <div className={descriptionStyle}>
-              <div className="m-3">
+              <div className={descriptionTextStyle}>
                 Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ipsam, officia quos. Corporis pariatur explicabo sapiente
                 commodi veniam quidem, nisi odit sunt et dolore sit nulla? Ratione nam recusandae eveniet ea.
                 Porro, autem illo! Aspernatur a nam perferendis labore non tenetur architecto explicabo ut quod corrupti quia dolores ad
@@ -92,8 +94,48 @@ const Description = () => {
     </section>
   )
 }
+const Cards = () => {
+  const cardStyle = `rounded-2xl min-w-60 max-w-70 shadow-2xl hover:shadow-3xl hover:scale-95 duration-700 ease-out relative`;
+  const cardImageStyle = `rounded-2xl brightness-80 shadow-2xl hover:brightness-50 duration-500 ease-in cursor-pointer`;
 
+  const cardDescriptionStyle = `cardDescription overflow-hidden absolute bottom-10 font-extrabold text-xl text-white text-center w-full`
+  const cardDescriptionButton = `border border-[#006E59] font-[Arial,Helvetica] text-sm text-shadow-white mt-6 
+                                  rounded-2xl p-3 duration-500 ease-out bg-[#9792926f]  cursor-pointer hover:scale-110
+                                  hover:bg-[#006E59] hover:text-white`
 
+const cardDescriptionTextStyle = `font-[cursive]`
+  return (
+    <div className="cardMainContainer mt-15">
+      <div className="cardSectionTitle text-2xl md:text-6xl text-center">
+        We offer Other Services...
+      </div>
+      <div className="card-container w-full flex flex-row justify-center mt-15 flex-wrap gap-5 md:gap-15">
+        <div className={`card card1 ${cardStyle}`}>
+          <img src="src/assets/card 1.jpg" className={cardImageStyle} alt="Card Image 1" />
+          <div className={cardDescriptionStyle}>
+            <div className={cardDescriptionTextStyle}>Fitness at home</div>
+            <button className={cardDescriptionButton}>See More</button>
+          </div>
+        </div>
+        <div className={`card card2 ${cardStyle}`}>
+          <img src="src/assets/card 2.jpg" className={cardImageStyle} alt="Card Image 2" />
+          <div className={cardDescriptionStyle}>
+            <div className={cardDescriptionTextStyle}>Advanced Mirror Gym</div>
+            <button className={cardDescriptionButton}>See More</button>
+          </div>
+        </div>
+        <div className={`card card3 ${cardStyle}`}>
+          <img src="src/assets/card 3.jpg" className={cardImageStyle} alt="Card Image 3" />
+          <div className={cardDescriptionStyle}>
+            <div className={cardDescriptionTextStyle}>The Implementation of Meaningful Customization</div>
+            <button className={cardDescriptionButton}>See More</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  )
+}
 
 
 function App() {
@@ -101,9 +143,9 @@ function App() {
     function incrementer() {
       const increments = document.querySelectorAll(".increment")
       increments.forEach(increment => {
-        const limit = parseInt(increment.getAttribute("data-target"))
-        const duration = 5000
-        const interval = limit / (duration / 60)
+        const limit = parseInt(increment.getAttribute("data-limit"))
+        const duration = 3500;
+        const interval = limit / (duration / 16)
         let current = 0
 
         const updateValue = () => {
@@ -136,6 +178,7 @@ function App() {
       <Banner></Banner>
       <AvailableEquipments></AvailableEquipments>
       <Description></Description>
+      <Cards></Cards>
     </main>
   )
 }
